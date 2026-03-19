@@ -1,0 +1,43 @@
+{
+  "url": "https://www.epfl.ch/research/facilities/cmi/process/photolithography/photoresist-selection-2/",
+  "title": "Photoresist Selection",
+  "images": [
+    {
+      "src": "https://www.epfl.ch/research/facilities/cmi/wp-content/themes/wp-theme-2018/assets/svg/epfl-logo.svg",
+      "alt": "Logo EPFL, École polytechnique fédérale de Lausanne"
+    },
+    {
+      "src": "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2024/06/Step6.jpg",
+      "alt": ""
+    },
+    {
+      "src": "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2024/12/Resist_Table.jpg",
+      "alt": ""
+    },
+    {
+      "src": "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2024/06/PositivenegativeEvaporation-1024x346.jpg",
+      "alt": ""
+    },
+    {
+      "src": "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2024/06/EvaporatorLOR.jpg",
+      "alt": ""
+    },
+    {
+      "src": "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2024/08/WetEtching.jpg",
+      "alt": ""
+    },
+    {
+      "src": "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2024/06/IBE_SansReflow-1024x402.jpg",
+      "alt": ""
+    },
+    {
+      "src": "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2024/06/IBE_AvecReflow-1024x388.jpg",
+      "alt": ""
+    }
+  ],
+  "content": "Selecting the right photoresist (PR) is crucial for achieving precise and reproducible results in photolithography processes. For each process step, the selection involves considering factors such as resolution, sidewall verticality, etching resistance & selectivity, and compatibility with the substrate topography and material.\n\nResist table\n\nHere is a summary of the photoresists available in CMi with information on their thickness range and the minimum critical dimension that can be achieved (in ideal conditions).\n\nMore details can be found here : Photoresists available in CMi\n\n* : Thickness and tool dependent\n** : Non-photosensitive\nProcess steps\n\nBelow is described the main criteria for choosing the appropriate photoresist based on the succesive step in the process flow.\n\nHigh resolution (CD < 1um)\nLift-off\nWet etching\nDry etching\nIon beam etching (IBE)\nDicing protection\nMold fabrication for PDMS (microfluidics)",
+  "stats": {
+    "imageCount": 8,
+    "contentLength": 928
+  }
+}

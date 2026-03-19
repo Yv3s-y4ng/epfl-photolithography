@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Photolithography Guide | 完整光刻工艺指南</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .wrapper { display: flex; max-width: 1400px; margin: 0 auto; min-height: 100vh; }
+
+        .sidebar {
+            width: 280px;
+            background: white;
+            padding: 20px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            position: sticky;
+            top: 0;
+            max-height: 100vh;
+        }
+
+        .sidebar h3 {
+            color: #0066cc;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        .sidebar ul { list-style: none; }
+        .sidebar li { margin: 8px 0; }
+        .sidebar a {
+            color: #0066cc;
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 0.95em;
+        }
+
+        .sidebar a:hover {
+            background: #f0f0f0;
+            padding-left: 16px;
+        }
+
+        .sidebar a.active {
+            background: #0066cc;
+            color: white;
+            font-weight: bold;
+        }
+
+        .main-content {
+            flex: 1;
+            background: white;
+            padding: 40px;
+            overflow-y: auto;
+            max-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #0066cc;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #0066cc;
+            margin-bottom: 20px;
+        }
+
+        .lang-toggle {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .lang-btn {
+            padding: 12px 24px;
+            border: 2px solid #0066cc;
+            background: white;
+            color: #0066cc;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: #0066cc;
+            color: white;
+        }
+
+        .lang-btn:hover {
+            background: #0066cc;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .content {
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .chapter {
+            margin-bottom: 50px;
+            scroll-margin-top: 20px;
+        }
+
+        h2 {
+            font-size: 2em;
+            margin: 40px 0 20px 0;
+            color: #0066cc;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        h3 {
+            font-size: 1.4em;
+            margin: 30px 0 15px 0;
+            color: #0066cc;
+        }
+
+        h4 {
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+            color: #333;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 15px 0;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 25px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+        }
+
+        .fig-caption {
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+            margin-bottom: 25px;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 40px;
+        }
+
+        li {
+            margin: 10px 0;
+            line-height: 1.7;
+        }
+
+        strong { color: #0066cc; font-weight: 600; }
+        em { color: #666; font-style: italic; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        table th {
+            background: #0066cc;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        table tr:hover { background: #f9f9f9; }
+
+        .accordion {
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background: #f0f0f0;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover { background: #e0e0e0; }
+        .accordion-header.active { background: #0066cc; color: white; }
+
+        .accordion-content {
+            padding: 20px;
+            display: none;
+            background: white;
+        }
+
+        .accordion-content.active { display: block; }
+
+        .accordion-toggle {
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .accordion-toggle.active { transform: rotate(180deg); }
+
+        .section-spacer { height: 20px; }
+
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .highlight { background: #fff3cd; padding: 2px 4px; border-radius: 3px; }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0066cc;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            z-index: 100;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .back-to-top:hover { background: #004a99; }
+
+        @media (max-width: 1024px) {
+            .wrapper { flex-direction: column; }
+            .sidebar {
+                width: 100%;
+                position: static;
+                max-height: auto;
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+            .main-content { padding: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8em; }
+            h2 { font-size: 1.5em; }
+            .sidebar { padding: 15px; }
+            .sidebar a { padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="sidebar">
+            <h3>📚 Chapters</h3>
+            <ul id="nav-list">
+                <li><a href="#ch1" onclick="navigateTo('ch1', event)" class="nav-link active">1. Introduction</a></li>
+                <li><a href="#ch2" onclick="navigateTo('ch2', event)" class="nav-link">2. Layout Design</a></li>
+                <li><a href="#ch3" onclick="navigateTo('ch3', event)" class="nav-link">3. Mask Fabrication</a></li>
+                <li><a href="#ch4" onclick="navigateTo('ch4', event)" class="nav-link">4. Resist Selection</a></li>
+                <li><a href="#ch5" onclick="navigateTo('ch5', event)" class="nav-link">5. Resist & Polymers</a></li>
+                <li><a href="#ch6" onclick="navigateTo('ch6', event)" class="nav-link">6. Chemicals</a></li>
+                <li><a href="#ch7" onclick="navigateTo('ch7', event)" class="nav-link">7. Equipment</a></li>
+                <li><a href="#ch8" onclick="navigateTo('ch8', event)" class="nav-link">8. Chips</a></li>
+                <li><a href="#ch9" onclick="navigateTo('ch9', event)" class="nav-link">9. Inspection</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <header>
+                <h1 id="title-en" class="active">Complete Photolithography Guide</h1>
+                <h1 id="title-zh" style="display:none;">完整光刻工艺指南</h1>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" onclick="switchLanguage('en')">🇬🇧 English</button>
+                    <button class="lang-btn" onclick="switchLanguage('zh')">🇨🇳 中文</button>
+                </div>
+            </header>
+
+            <!-- ENGLISH VERSION -->
+            <div id="content-en" class="content active">
+                <div class="chapter" id="ch1">
+                    <h2>1. Introduction to Photolithography</h2>
+                    <p>Photolithography is a sequence of processing steps which allows to deposit and pattern a photosensitive polymer thin film, the photoresist, on a substrate.</p>
+                    <p>The photoresist (PR) is selectively exposed to ultraviolet (UV) light, triggering a photoreaction that modifies its solubility in aqueous base (developer) solutions.</p>
+                    <p>The resulting photoresist pattern is generally used as a mask for the consecutive additive (lift-off) or subtractive (etching) processing steps, before being removed (stripped).</p>
+                    <p><em>Note: This is a comprehensive guide covering all aspects of photolithography from introduction through inspection. Each chapter can be navigated using the sidebar menu.</em></p>
+                    <img src="images/Wafer_3mmEdge-1024x996.jpg" alt="Wafer with 3mm edge" loading="lazy">
+                    <img src="images/AlignmentMarks_MaskSimple.jpg" alt="Alignment marks and simple mask" loading="lazy">
+                    <img src="images/Vernier_1-1024x430.jpg" alt="Vernier scale alignment mark 1" loading="lazy">
+                    <img src="images/Vernier_2-1024x425.jpg" alt="Vernier scale alignment mark 2" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch2">
+                    <h2>2. Layout Design & Preparation</h2>
+                    <p>Layout design is the critical first step in photolithography preparation. The design must account for various factors including process capabilities, resolution limits, and manufacturing constraints.</p>
+                    <p><strong>Key considerations:</strong></p>
+                    <ul>
+                        <li>Design rule minimum feature sizes</li>
+                        <li>Layer-to-layer alignment tolerances</li>
+                        <li>Wafer edge exclusion zones (typically 3-5mm)</li>
+                        <li>Alignment mark placement and design</li>
+                    </ul>
+                    <img src="images/Mask_Fabrication.jpg" alt="Mask fabrication process" loading="lazy">
+                    <img src="images/Layout_Boolean-1024x747.jpg" alt="Layout design with Boolean operations" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch3">
+                    <h2>3. Mask/Reticle Fabrication</h2>
+                    <p>Mask fabrication is a specialized process that transfers your design onto a physical mask or reticle used in the exposure step.</p>
+                    <p>Masks are typically made from UV-transparent quartz or glass plates coated with chromium or other opaque materials.</p>
+                    <img src="images/Step6.jpg" alt="Mask fabrication step 6" loading="lazy">
+                    <img src="images/Resist_Table.jpg" alt="Photoresist comparison table" loading="lazy">
+                    <img src="images/PositivenegativeEvaporation-1024x346.jpg" alt="Positive and negative resist evaporation comparison" loading="lazy">
+                    <img src="images/EvaporatorLOR.jpg" alt="Evaporator with LOR layer" loading="lazy">
+                    <img src="images/WetEtching.jpg" alt="Wet etching process" loading="lazy">
+                    <img src="images/IBE_SansReflow-1024x402.jpg" alt="Ion beam etching without reflow" loading="lazy">
+                    <img src="images/IBE_AvecReflow-1024x388.jpg" alt="Ion beam etching with reflow" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch4">
+                    <h2>4. Photoresist Selection</h2>
+                    <p>Selecting the appropriate photoresist is crucial for achieving desired pattern resolution and process performance.</p>
+                    <p>Different resist types have different properties, sensitivities, and are optimized for specific wavelengths and applications.</p>
+                    <img src="images/Step6.jpg" alt="Mask fabrication step 6" loading="lazy">
+                    <img src="images/Resist_Table.jpg" alt="Photoresist comparison table" loading="lazy">
+                    <img src="images/PositivenegativeEvaporation-1024x346.jpg" alt="Positive and negative resist evaporation comparison" loading="lazy">
+                    <img src="images/EvaporatorLOR.jpg" alt="Evaporator with LOR layer" loading="lazy">
+                    <img src="images/WetEtching.jpg" alt="Wet etching process" loading="lazy">
+                    <img src="images/IBE_SansReflow-1024x402.jpg" alt="Ion beam etching without reflow" loading="lazy">
+                    <img src="images/IBE_AvecReflow-1024x388.jpg" alt="Ion beam etching with reflow" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch5">
+                    <h2>5. List of Photoresists & Polymers</h2>
+                    <p>A comprehensive listing of commercially available photoresists and polymer materials used in photolithography.</p>
+                    <p>Each resist has specific properties including sensitivity, resolution, and processing requirements that must be matched to your application.</p>
+                    <img src="images/SolventBanner-1024x57.jpg" alt="Solvent banner" loading="lazy">
+                    <img src="images/flamme-300x300.png" alt="Flame hazard icon" loading="lazy">
+                    <img src="images/exclam-300x300.png" alt="Exclamation warning icon" loading="lazy">
+                    <img src="images/silhouete-300x300.png" alt="Silhouette icon" loading="lazy">
+                    <img src="images/DeveloperBanner-1024x57.jpg" alt="Developer banner" loading="lazy">
+                    <img src="images/acid-300x300.png" alt="Acid hazard icon" loading="lazy">
+                    <img src="images/skull-300x300.png" alt="Toxic hazard icon" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch6">
+                    <h2>6. Chemical Ancillaries for Photolithography</h2>
+                    <p>In addition to photoresists, numerous supporting chemicals are required for successful photolithography processing.</p>
+                    <p>These include developers, strippers, cleaning agents, and various processing aids that are essential for achieving high-quality patterned structures.</p>
+                    <img src="images/SolventBanner-1024x57.jpg" alt="Solvent banner" loading="lazy">
+                    <img src="images/flamme-300x300.png" alt="Flame hazard icon" loading="lazy">
+                    <img src="images/exclam-300x300.png" alt="Exclamation warning icon" loading="lazy">
+                    <img src="images/silhouete-300x300.png" alt="Silhouette icon" loading="lazy">
+                    <img src="images/DeveloperBanner-1024x57.jpg" alt="Developer banner" loading="lazy">
+                    <img src="images/acid-300x300.png" alt="Acid hazard icon" loading="lazy">
+                    <img src="images/skull-300x300.png" alt="Toxic hazard icon" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch7">
+                    <h2>7. Equipment Selection</h2>
+                    <p>The choice of exposure equipment significantly impacts the achievable resolution and throughput of the photolithography process.</p>
+                    <p>Options range from simple mask aligners for research applications to advanced scanners and stepper systems for production.</p>
+                    <img src="images/coating_unif-1024x551.jpg" alt="Uniform coating on wafer" loading="lazy">
+                    <img src="images/maska_small_samples-1024x467.jpg" alt="Mask alignment on small samples" loading="lazy">
+                    <img src="images/mla_small_samples-1024x397.jpg" alt="Multiple layer alignment on small samples" loading="lazy">
+                    <img src="images/coating_unif-300x300.jpg" alt="Uniform coating detail view" loading="lazy">
+                    <img src="images/maska_small_samples-300x300.jpg" alt="Mask alignment detail view" loading="lazy">
+                    <img src="images/mla_small_samples-300x300.jpg" alt="Multiple layer alignment detail view" loading="lazy">
+                    <img src="images/small_solution1.jpg" alt="Solution 1 for small samples" loading="lazy">
+                    <img src="images/small_solution2.jpg" alt="Solution 2 for small samples" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch8">
+                    <h2>8. Photolithography on Chips & Small Samples</h2>
+                    <p>Specialized techniques and considerations are required when processing chips or small sample sizes.</p>
+                    <p>These include handling challenges, alignment precision, and modified process parameters compared to standard wafer processing.</p>
+                    <img src="images/Photolithography_Deffects_Full-804x1024.jpg" alt="Photolithography defects overview" loading="lazy">
+                    <img src="images/Descum_2-1024x408.jpg" alt="Descum process step 2" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch9">
+                    <h2>9. Photolithography Inspection, Rework, Descum & Stripping</h2>
+                    <p>After patterning, inspecting the photoresist pattern quality is essential to catch defects early.</p>
+                    <p>Various techniques are available for rework, cleaning (descum), and final resist removal (stripping) at the end of processing.</p>
+                </div>
+            </div>
+
+            <!-- CHINESE VERSION -->
+            <div id="content-zh" class="content">
+                <div class="chapter" id="ch1-zh">
+                    <h2>1. 光刻工艺简介</h2>
+                    <p>光刻工艺是一系列加工步骤，允许在基底上沉积和图案化感光性聚合物薄膜（光刻胶）。</p>
+                    <p>光刻胶（PR）选择性地暴露在紫外线（UV）光下，触发光反应改变其在水性碱性（显影剂）溶液中的溶解度。</p>
+                    <p>所得的光刻胶图案通常用作掩膜，用于后续的加法（提升）或减法（刻蚀）加工步骤，最后被移除（剥离）。</p>
+                    <p><em>注意：这是一份全面的指南，涵盖从介绍到检验的所有光刻工艺方面。每个章节可以使用侧边栏菜单进行导航。</em></p>
+                    <img src="images/Wafer_3mmEdge-1024x996.jpg" alt="3mm边缘晶片" loading="lazy">
+                    <img src="images/AlignmentMarks_MaskSimple.jpg" alt="对准标记和简单掩膜" loading="lazy">
+                    <img src="images/Vernier_1-1024x430.jpg" alt="游标尺对准标记 1" loading="lazy">
+                    <img src="images/Vernier_2-1024x425.jpg" alt="游标尺对准标记 2" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch2-zh">
+                    <h2>2. 版图设计与准备</h2>
+                    <p>版图设计是光刻工艺准备的关键第一步。设计必须考虑各种因素，包括工艺能力、分辨率限制和制造约束。</p>
+                    <p><strong>关键考虑：</strong></p>
+                    <ul>
+                        <li>设计规则最小特征尺寸</li>
+                        <li>层间对准公差</li>
+                        <li>晶片边缘排斥区（通常为 3-5mm）</li>
+                        <li>对准标记的放置和设计</li>
+                    </ul>
+                    <img src="images/Mask_Fabrication.jpg" alt="掩膜制造过程" loading="lazy">
+                    <img src="images/Layout_Boolean-1024x747.jpg" alt="布尔运算的版图设计" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch3-zh">
+                    <h2>3. 掩膜/光学版制造</h2>
+                    <p>掩膜制造是一种专门工艺，将您的设计传输到在曝光步骤中使用的物理掩膜或光学版上。</p>
+                    <p>掩膜通常由紫外线透射的石英或玻璃板制成，涂有铬或其他不透光材料。</p>
+                    <img src="images/Step6.jpg" alt="掩膜制造步骤 6" loading="lazy">
+                    <img src="images/Resist_Table.jpg" alt="光刻胶对比表" loading="lazy">
+                    <img src="images/PositivenegativeEvaporation-1024x346.jpg" alt="正光刻胶和负光刻胶蒸发对比" loading="lazy">
+                    <img src="images/EvaporatorLOR.jpg" alt="带 LOR 层的蒸发器" loading="lazy">
+                    <img src="images/WetEtching.jpg" alt="湿法刻蚀工艺" loading="lazy">
+                    <img src="images/IBE_SansReflow-1024x402.jpg" alt="无回流的离子束刻蚀" loading="lazy">
+                    <img src="images/IBE_AvecReflow-1024x388.jpg" alt="有回流的离子束刻蚀" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch4-zh">
+                    <h2>4. 光刻胶选择</h2>
+                    <p>选择适当的光刻胶对于实现所需的图案分辨率和工艺性能至关重要。</p>
+                    <p>不同的光刻胶类型具有不同的特性、敏感度，并针对特定波长和应用进行了优化。</p>
+                    <img src="images/Step6.jpg" alt="掩膜制造步骤 6" loading="lazy">
+                    <img src="images/Resist_Table.jpg" alt="光刻胶对比表" loading="lazy">
+                    <img src="images/PositivenegativeEvaporation-1024x346.jpg" alt="正光刻胶和负光刻胶蒸发对比" loading="lazy">
+                    <img src="images/EvaporatorLOR.jpg" alt="带 LOR 层的蒸发器" loading="lazy">
+                    <img src="images/WetEtching.jpg" alt="湿法刻蚀工艺" loading="lazy">
+                    <img src="images/IBE_SansReflow-1024x402.jpg" alt="无回流的离子束刻蚀" loading="lazy">
+                    <img src="images/IBE_AvecReflow-1024x388.jpg" alt="有回流的离子束刻蚀" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch5-zh">
+                    <h2>5. 光刻胶与聚合物列表</h2>
+                    <p>商业上可用的光刻胶和在光刻中使用的聚合物材料的全面列表。</p>
+                    <p>每种光刻胶具有特定的特性，包括敏感度、分辨率和必须与您的应用匹配的加工要求。</p>
+                    <img src="images/SolventBanner-1024x57.jpg" alt="溶剂横幅" loading="lazy">
+                    <img src="images/flamme-300x300.png" alt="火焰危害图标" loading="lazy">
+                    <img src="images/exclam-300x300.png" alt="感叹号警告图标" loading="lazy">
+                    <img src="images/silhouete-300x300.png" alt="剪影图标" loading="lazy">
+                    <img src="images/DeveloperBanner-1024x57.jpg" alt="显影剂横幅" loading="lazy">
+                    <img src="images/acid-300x300.png" alt="酸危害图标" loading="lazy">
+                    <img src="images/skull-300x300.png" alt="有毒危害图标" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch6-zh">
+                    <h2>6. 光刻工艺用化学辅助剂</h2>
+                    <p>除了光刻胶外，成功的光刻工艺处理还需要许多辅助化学物质。</p>
+                    <p>这些包括显影剂、剥离剂、清洁剂和各种加工助剂，这些对于实现高质量的图案化结构至关重要。</p>
+                    <img src="images/SolventBanner-1024x57.jpg" alt="溶剂横幅" loading="lazy">
+                    <img src="images/flamme-300x300.png" alt="火焰危害图标" loading="lazy">
+                    <img src="images/exclam-300x300.png" alt="感叹号警告图标" loading="lazy">
+                    <img src="images/silhouete-300x300.png" alt="剪影图标" loading="lazy">
+                    <img src="images/DeveloperBanner-1024x57.jpg" alt="显影剂横幅" loading="lazy">
+                    <img src="images/acid-300x300.png" alt="酸危害图标" loading="lazy">
+                    <img src="images/skull-300x300.png" alt="有毒危害图标" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch7-zh">
+                    <h2>7. 设备选择</h2>
+                    <p>曝光设备的选择显著影响光刻工艺可达到的分辨率和通量。</p>
+                    <p>选项范围从用于研究应用的简单掩膜对准仪到用于生产的高级扫描仪和步进系统。</p>
+                    <img src="images/coating_unif-1024x551.jpg" alt="晶片上的均匀涂层" loading="lazy">
+                    <img src="images/maska_small_samples-1024x467.jpg" alt="小样品上的掩膜对准" loading="lazy">
+                    <img src="images/mla_small_samples-1024x397.jpg" alt="小样品上的多层对准" loading="lazy">
+                    <img src="images/coating_unif-300x300.jpg" alt="均匀涂层细节视图" loading="lazy">
+                    <img src="images/maska_small_samples-300x300.jpg" alt="掩膜对准细节视图" loading="lazy">
+                    <img src="images/mla_small_samples-300x300.jpg" alt="多层对准细节视图" loading="lazy">
+                    <img src="images/small_solution1.jpg" alt="小样品解决方案 1" loading="lazy">
+                    <img src="images/small_solution2.jpg" alt="小样品解决方案 2" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch8-zh">
+                    <h2>8. 芯片和小样品上的光刻工艺</h2>
+                    <p>处理芯片或小样品尺寸时需要专门的技术和考虑。</p>
+                    <p>这些包括处理挑战、对准精度以及与标准晶片处理相比的修改工艺参数。</p>
+                    <img src="images/Photolithography_Deffects_Full-804x1024.jpg" alt="光刻缺陷概览" loading="lazy">
+                    <img src="images/Descum_2-1024x408.jpg" alt="去胶过程步骤 2" loading="lazy">
+                </div>
+
+                <div class="chapter" id="ch9-zh">
+                    <h2>9. 光刻工艺检验、返修、去胶和剥离</h2>
+                    <p>图案化后，检查光刻胶图案质量对于及早发现缺陷至关重要。</p>
+                    <p>有各种技术可用于返修、清洁（去胶）和在处理结束时的最终光刻胶移除（剥离）。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</div>
+
+    <script>
+        function switchLanguage(lang) {
+            const enContent = document.getElementById('content-en');
+            const zhContent = document.getElementById('content-zh');
+            const enTitle = document.getElementById('title-en');
+            const zhTitle = document.getElementById('title-zh');
+            const buttons = document.querySelectorAll('.lang-btn');
+
+            if (lang === 'en') {
+                enContent.classList.add('active');
+                zhContent.classList.remove('active');
+                enTitle.style.display = 'block';
+                zhTitle.style.display = 'none';
+                buttons[0].classList.add('active');
+                buttons[1].classList.remove('active');
+            } else {
+                enContent.classList.remove('active');
+                zhContent.classList.add('active');
+                enTitle.style.display = 'none';
+                zhTitle.style.display = 'block';
+                buttons[0].classList.remove('active');
+                buttons[1].classList.add('active');
+            }
+        }
+
+        function navigateTo(sectionId, event) {
+            event.preventDefault();
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+        }
+
+        function scrollToTop() {
+            document.querySelector('.main-content').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show/hide back to top button
+        document.querySelector('.main-content').addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (this.scrollTop > 300) {
+                backToTop.style.display = 'flex';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

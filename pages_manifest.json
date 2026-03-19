@@ -1,0 +1,49 @@
+{
+  "pages": [
+    {
+      "name": "01_introduction",
+      "url": "https://www.epfl.ch/research/facilities/cmi/process/photolithography/introductiontophotolithography/",
+      "title": "Introduction to Photolithography"
+    },
+    {
+      "name": "02_layout",
+      "url": "https://www.epfl.ch/research/facilities/cmi/process/photolithography/layout-design/",
+      "title": "Layout Design"
+    },
+    {
+      "name": "03_mask",
+      "url": "https://www.epfl.ch/research/facilities/cmi/process/photolithography/mask-fabrication/",
+      "title": "Mask/Reticle Fabrication"
+    },
+    {
+      "name": "04_resist_selection",
+      "url": "https://www.epfl.ch/research/facilities/cmi/process/photolithography/photoresist-selection-2/",
+      "title": "Photoresist Selection"
+    },
+    {
+      "name": "05_resist_list",
+      "url": "https://www.epfl.ch/research/facilities/cmi/process/photolithography/photoresist-selection/",
+      "title": "List of Photoresists & Polymers"
+    },
+    {
+      "name": "06_chemicals",
+      "url": "https://www.epfl.ch/research/facilities/cmi/process/photolithography/list-of-chemicals-for-photolithography/",
+      "title": "Chemical Ancillaries"
+    },
+    {
+      "name": "07_equipment",
+      "url": "https://www.epfl.ch/research/facilities/cmi/process/photolithography/https-www-epfl-ch-research-facilities-cmi-wp-content-uploads-2024-10-equipment_resolution_table-jpg/",
+      "title": "Equipment Selection"
+    },
+    {
+      "name": "08_chips",
+      "url": "https://www.epfl.ch/research/facilities/cmi/process/photolithography/photolithography-on-small-samples/",
+      "title": "Photolithography on Chips"
+    },
+    {
+      "name": "09_inspection",
+      "url": "https://www.epfl.ch/research/facilities/cmi/process/photolithography/photolithography-inspection-stripping-and-descum/",
+      "title": "Inspection, Rework, Descum & Stripping"
+    }
+  ]
+}
